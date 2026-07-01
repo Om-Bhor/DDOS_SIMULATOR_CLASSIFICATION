@@ -16,12 +16,16 @@ if not os.path.exists(CSV_FILE):
         "label"
     ]).to_csv(CSV_FILE, index=False)
 
+from time import perf_counter
+
 @app.route("/")
 def home():
 
+    print("Request received")
+
     client_id = request.args.get("client_id", "unknown")
-    response_time = request.args.get("response_time", 0)
     label = request.args.get("label", "BENIGN")
+    response_time = request.args.get("response_time", 0)
 
     row = {
         "timestamp": datetime.now(),
@@ -30,6 +34,8 @@ def home():
         "status_code": 200,
         "label": label
     }
+
+    print(row)
 
     pd.DataFrame([row]).to_csv(
         CSV_FILE,
